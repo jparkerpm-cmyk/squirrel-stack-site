@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Squirrel Stack: AI systems that catch what gets dropped</title>
+<meta name="description" content="I built an AI system that catches what my brain drops. I can build one for you, or for your team.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#F6F7F6;--paper2:#EDEDEA;--rule:#E0DED7;--ink:#2E3640;--ink2:#5D6670;--sun:#E6D491;--teal:#3A6B6C;--grass:#466D4E;--sky:#48678B;--tang:#8A6038;--grape:#655E92;--suntint:#F1ECD8;--tealtint:#DEE5E4}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Atkinson Hyperlegible",Arial,sans-serif;font-size:18px;line-height:1.55}
+a{color:var(--teal)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+header{padding:28px 0 0}
+.brand{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:22px;letter-spacing:.3px}
+.brand span{color:var(--teal)}
+.hero{padding:64px 0 48px;border-bottom:1px solid var(--rule)}
+.hero h1{font-family:Fraunces,Georgia,serif;font-size:clamp(34px,5vw,54px);line-height:1.1;margin:0 0 18px;max-width:860px}
+.hero p{font-size:22px;color:var(--ink2);margin:0 0 28px}
+.btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:10px;font-size:18px}
+.btn:hover{background:#2f5859}
+.about{margin-top:26px;font-size:17px;color:var(--ink2)}
+section{padding:56px 0;border-bottom:1px solid var(--rule)}
+h2{font-family:Fraunces,Georgia,serif;font-size:34px;margin:0 0 8px}
+.lede{color:var(--ink2);margin:0 0 28px}
+.builds{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;height:240px;object-fit:cover;object-position:top;border-bottom:1px solid var(--rule)}
+.card .body{padding:18px 20px 20px}
+.card h3{margin:0 0 6px;font-size:20px}
+.card .changed{margin:0 0 12px}
+.team{font-size:15px;background:var(--tealtint);display:inline-block;padding:3px 10px;border-radius:12px}
+.sample{font-size:13px;color:var(--ink2);margin-top:14px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
+.step{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:22px}
+.step::before{counter-increment:s;content:counter(s);display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--sun);font-weight:700;align-items:center;justify-content:center;margin-bottom:10px}
+.tools{margin-top:22px;color:var(--ink2)}
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.lane{border-radius:14px;padding:26px}
+.lane.you{background:var(--suntint)}.lane.crew{background:var(--tealtint)}
+.lane h3{margin:0 0 8px;font-size:22px}
+.cta{text-align:center;border-bottom:0;padding:72px 0}
+.cta h2{font-size:38px}
+footer{padding:24px 0 40px;color:var(--ink2);font-size:14px;text-align:center}
+@media (max-width:760px){.builds,.steps,.lanes{grid-template-columns:1fr}.hero{padding:40px 0 32px}.card img{height:200px}}
+</style>
+</head>
+<body>
+<header class="wrap"><div class="brand">Squirrel <span>Stack</span></div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+<h1>I built an AI system that catches what my brain drops. I can build one for you, or for your team.</h1>
+<p>Set up in about two weeks. Then it runs on its own.</p>
+<a class="btn" href="#raise-your-hand">Raise your hand</a>
+<p class="about">I'm a developer turned nurse turned product manager. I built these for myself first.</p>
+</div></div>
+
+<section><div class="wrap">
+<h2>What it looks like</h2>
+<p class="lede">Four builds I use every day. Each one does a job I used to do by hand, or forgot to do at all.</p>
+<div class="builds">
+<article class="card"><img src="assets/paper.png" alt="Sample morning paper showing the one thing for the day, a timeline, a checklist and items pushed to later">
+<div class="body"><h3>The morning paper</h3>
+<p class="changed">I used to start the day hunting through several places to find where to begin and what mattered most. Now one page tells me.</p>
+<span class="team">For a team: a daily team brief</span></div></article>
+<article class="card"><img src="assets/inbox.png" alt="Sample inbox in Notion with ideas and tasks scored and sorted into tiers">
+<div class="body"><h3>The inbox</h3>
+<p class="changed">I have more ideas to chase than time. Without a place for them, they got lost, some for good. Now every one lands, gets scored for priority and theme, and waits for me. The morning paper picks up the top ones.</p>
+<span class="team">For a team: one intake for requests and ideas</span></div></article>
+<article class="card"><img src="assets/groceries.png" alt="Sample weekly dinner plan and a grocery list where every item says what it is for">
+<div class="body"><h3>Grocery autopilot</h3>
+<p class="changed">I don't think about weeknight dinners anymore. The menu and the list build themselves.</p>
+<span class="team">For a team: inventory and reorders</span></div></article>
+<article class="card"><img src="assets/newswatch.png" alt="Sample daily news digest in Slack with a short why-it-matters line under each item">
+<div class="body"><h3>Newswatch</h3>
+<p class="changed">I stay current and keep learning without reading twenty sites. The news I care about lands in Slack every morning as a five-minute read, and podcasts I'd never sit through get turned into text I can read.</p>
+<span class="team">For a team: a daily industry brief, plus team learning as quick reads</span></div></article>
+</div>
+<p class="sample">Screens show sample data, not a real person's life.</p>
+</div></section>
+
+<section><div class="wrap">
+<h2>How it works</h2>
+<p class="lede">You don't need to know anything about AI to start.</p>
+<div class="steps">
+<div class="step"><h3>A 30-minute call</h3>We talk about what keeps slipping, and what you wish just happened.</div>
+<div class="step"><h3>About two weeks</h3>I set up your system around how you already work.</div>
+<div class="step"><h3>It runs on its own</h3>On whatever schedule it needs: daily, weekly, or monthly. Nobody has to do a thing.</div>
+</div>
+<p class="tools">Built on tools you may already use: Claude, Notion, Slack.</p>
+</div></section>
+
+<section><div class="wrap">
+<h2>Who it's for</h2>
+<div class="lanes" style="margin-top:22px">
+<div class="lane you"><h3>For you</h3>You run a job, a house, and a head full of ideas, and something always slips.</div>
+<div class="lane crew"><h3>For your small team</h3>Your team knows it should be using AI, and nobody has time to set it up.</div>
+</div>
+</div></section>
+
+<section class="cta" id="raise-your-hand"><div class="wrap">
+<h2>Raise your hand</h2>
+<p class="lede">I'm setting this up for 3 people and 3 small teams in January. Want in?</p>
+<a class="btn" href="NOTION_FORM_URL">Tell me what you'd want it to catch</a>
+</div></section>
+</main>
+
+<footer>Squirrel Stack · Built by Jessie Parker</footer>
+</body>
+</html>
