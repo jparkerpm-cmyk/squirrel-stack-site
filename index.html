@@ -5,109 +5,96 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Squirrel Stack: AI systems that catch what gets dropped</title>
 <meta name="description" content="I built an AI system that catches what my brain drops. I can build one for you, or for your team.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/acorn.svg" type="image/svg+xml">
 <style>
-:root{--paper:#F6F7F6;--paper2:#EDEDEA;--rule:#E0DED7;--ink:#2E3640;--ink2:#5D6670;--sun:#E6D491;--teal:#3A6B6C;--grass:#466D4E;--sky:#48678B;--tang:#8A6038;--grape:#655E92;--suntint:#F1ECD8;--tealtint:#DEE5E4}
+@font-face{font-family:"Young Serif";src:url(assets/fonts/young-serif-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(assets/fonts/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root{--navy:#1C2240;--navy2:#262d52;--lav:#B9B4F0;--lavsoft:#D6D3F5;--gold:#D8AA45;--paper:#FAF8F5;--ink:#1C2240;--ink2:#4A5070;--rule:#E4E1EC}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"Atkinson Hyperlegible",Arial,sans-serif;font-size:18px;line-height:1.55}
-a{color:var(--teal)}
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-header{padding:28px 0 0}
-.brand{font-family:Fraunces,Georgia,serif;font-weight:700;font-size:22px;letter-spacing:.3px}
-.brand span{color:var(--teal)}
-.hero{padding:64px 0 48px;border-bottom:1px solid var(--rule)}
-.hero h1{font-family:Fraunces,Georgia,serif;font-size:clamp(34px,5vw,54px);line-height:1.1;margin:0 0 18px;max-width:860px}
-.hero p{font-size:22px;color:var(--ink2);margin:0 0 28px}
-.btn{display:inline-block;background:var(--teal);color:#fff;text-decoration:none;font-weight:700;padding:14px 26px;border-radius:10px;font-size:18px}
-.btn:hover{background:#2f5859}
-.about{margin-top:26px;font-size:17px;color:var(--ink2)}
-section{padding:56px 0;border-bottom:1px solid var(--rule)}
-h2{font-family:Fraunces,Georgia,serif;font-size:34px;margin:0 0 8px}
+body{margin:0;color:var(--ink);font-family:"Atkinson Hyperlegible",Arial,sans-serif;font-size:18px;line-height:1.55;background-color:var(--paper);background-image:radial-gradient(rgba(28,34,64,.16) 1.2px,transparent 1.6px);background-size:22px 22px}
+.w{max-width:1120px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400}
+.night{background-color:var(--navy);background-image:radial-gradient(ellipse at 85% 0%,rgba(185,180,240,.16),transparent 60%),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><g fill='%23B9B4F0' opacity='.16'><ellipse cx='30' cy='34' rx='5' ry='6.5'/><rect x='24' y='24' width='12' height='5' rx='2.5'/><ellipse cx='90' cy='94' rx='5' ry='6.5'/><rect x='84' y='84' width='12' height='5' rx='2.5'/></g></svg>");color:var(--paper)}
+header .w{display:flex;align-items:center;gap:8px;padding-top:26px}
+header svg{width:38px;height:38px}
+.brand{font-family:"Young Serif",Georgia,serif;font-size:24px;color:var(--lav)}
+.hero{padding:52px 0 140px}
+.hero h1{font-size:clamp(36px,5.4vw,58px);line-height:1.08;margin:0 0 22px;max-width:900px}
+.hero .sub{font-size:21px;color:var(--lavsoft);margin:0 0 30px}
+.btn{display:inline-block;background:var(--gold);color:var(--navy);font-weight:700;padding:15px 28px;border-radius:8px;text-decoration:none;font-size:18px}
+.btn:hover{background:#e4b955}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--lav);outline-offset:3px}
+.about{margin:26px 0 0;color:var(--lav)}
+.wall{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:-96px}
+.note{background:#fff;padding:10px 10px 18px;box-shadow:0 10px 24px rgba(28,34,64,.22);position:relative}
+.note:nth-child(odd){transform:rotate(-1.6deg)}.note:nth-child(even){transform:rotate(1.6deg)}
+.note::before{content:"";position:absolute;top:-12px;left:38%;width:72px;height:22px;background:rgba(185,180,240,.6)}
+.note img{width:100%;height:170px;object-fit:cover;object-position:top;display:block}
+.note h3{font-size:21px;margin:12px 6px 6px}
+.note p{margin:0 6px 12px;font-size:16px}
+.team{display:inline-block;margin:0 6px;font-size:14px;background:#EEECFA;color:var(--ink);padding:3px 10px;border-radius:10px}
+.sample{font-size:14px;color:var(--ink2);margin:26px 0 0}
+section{padding:64px 0}
+section h2{font-size:36px;margin:0 0 8px}
 .lede{color:var(--ink2);margin:0 0 28px}
-.builds{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
-.card{background:#fff;border:1px solid var(--rule);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.card img{width:100%;height:240px;object-fit:cover;object-position:top;border-bottom:1px solid var(--rule)}
-.card .body{padding:18px 20px 20px}
-.card h3{margin:0 0 6px;font-size:20px}
-.card .changed{margin:0 0 12px}
-.team{font-size:15px;background:var(--tealtint);display:inline-block;padding:3px 10px;border-radius:12px}
-.sample{font-size:13px;color:var(--ink2);margin-top:14px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
-.step{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:22px}
-.step::before{counter-increment:s;content:counter(s);display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--sun);font-weight:700;align-items:center;justify-content:center;margin-bottom:10px}
-.tools{margin-top:22px;color:var(--ink2)}
-.lanes{display:grid;grid-template-columns:1fr 1fr;gap:24px}
-.lane{border-radius:14px;padding:26px}
-.lane.you{background:var(--suntint)}.lane.crew{background:var(--tealtint)}
-.lane h3{margin:0 0 8px;font-size:22px}
-.cta{text-align:center;border-bottom:0;padding:72px 0}
-.cta h2{font-size:38px}
-footer{padding:24px 0 40px;color:var(--ink2);font-size:14px;text-align:center}
-@media (max-width:760px){.builds,.steps,.lanes{grid-template-columns:1fr}.hero{padding:40px 0 32px}.card img{height:200px}}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;list-style:none;padding:0;margin:0;counter-reset:s}
+.steps li{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:24px;counter-increment:s}
+.steps li::before{content:counter(s);display:inline-flex;width:36px;height:36px;border-radius:50%;background:var(--navy);color:var(--gold);font-family:"Young Serif",Georgia,serif;align-items:center;justify-content:center;margin-bottom:12px}
+.steps h3{font-size:21px;margin:0 0 6px}
+.tools{margin:24px 0 0;color:var(--ink2)}
+.lanes{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:24px}
+.lane{border-radius:12px;padding:28px;background:#fff;border:1px solid var(--rule)}
+.lane.you{border-top:6px solid var(--gold)}.lane.crew{border-top:6px solid var(--lav)}
+.lane h3{font-size:23px;margin:0 0 8px}
+.cta{text-align:center;padding:76px 0}
+.cta h2{font-size:40px;margin:0 0 10px}
+.cta p{color:var(--lavsoft);margin:0 0 28px}
+footer{padding:22px 0 40px;text-align:center;color:var(--lav);font-size:15px}
+footer svg{width:22px;height:22px;vertical-align:-5px;margin-right:6px}
+@media (max-width:900px){.wall{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.wall,.steps,.lanes{grid-template-columns:1fr}.hero{padding:36px 0 120px}.note:nth-child(n){transform:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="wrap"><div class="brand">Squirrel <span>Stack</span></div></header>
-
-<main>
-<div class="hero"><div class="wrap">
+<div class="night">
+<header><div class="w"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M37 7 C35 9 33.5 11 33 15 M15 30 C14 21 22 15.5 32 15.5 C42 15.5 50 21 49 30 C40 33 24 33 15 30 Z M19 32 C18 44 24 54 32 58 C40 54 46 44 45 32" fill="none" stroke="#B9B4F0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand">Squirrel Stack</span></div></header>
+<div class="hero"><div class="w">
 <h1>I built an AI system that catches what my brain drops. I can build one for you, or for your team.</h1>
-<p>Set up in about two weeks. Then it runs on its own.</p>
+<p class="sub">Set up in about two weeks. Then it runs on its own.</p>
 <a class="btn" href="#raise-your-hand">Raise your hand</a>
 <p class="about">I'm a developer turned nurse turned product manager. I built these for myself first.</p>
 </div></div>
-
-<section><div class="wrap">
-<h2>What it looks like</h2>
-<p class="lede">Four builds I use every day. Each one does a job I used to do by hand, or forgot to do at all.</p>
-<div class="builds">
-<article class="card"><img src="assets/paper.png" alt="Sample morning paper showing the one thing for the day, a timeline, a checklist and items pushed to later">
-<div class="body"><h3>The morning paper</h3>
-<p class="changed">I used to start the day hunting through several places to find where to begin and what mattered most. Now one page tells me.</p>
-<span class="team">For a team: a daily team brief</span></div></article>
-<article class="card"><img src="assets/inbox.png" alt="Sample inbox in Notion with ideas and tasks scored and sorted into tiers">
-<div class="body"><h3>The inbox</h3>
-<p class="changed">I have more ideas to chase than time. Without a place for them, they got lost, some for good. Now every one lands, gets scored for priority and theme, and waits for me. The morning paper picks up the top ones.</p>
-<span class="team">For a team: one intake for requests and ideas</span></div></article>
-<article class="card"><img src="assets/groceries.png" alt="Sample weekly dinner plan and a grocery list where every item says what it is for">
-<div class="body"><h3>Grocery autopilot</h3>
-<p class="changed">I don't think about weeknight dinners anymore. The menu and the list build themselves.</p>
-<span class="team">For a team: inventory and reorders</span></div></article>
-<article class="card"><img src="assets/newswatch.png" alt="Sample daily news digest in Slack with a short why-it-matters line under each item">
-<div class="body"><h3>Newswatch</h3>
-<p class="changed">I stay current and keep learning without reading twenty sites. The news I care about lands in Slack every morning as a five-minute read, and podcasts I'd never sit through get turned into text I can read.</p>
-<span class="team">For a team: a daily industry brief, plus team learning as quick reads</span></div></article>
 </div>
-<p class="sample">Screens show sample data, not a real person's life.</p>
-</div></section>
-
-<section><div class="wrap">
+<main>
+<div class="w"><div class="wall"><article class="note"><img src="assets/paper.png" alt="Sample morning paper showing the one thing for the day, a timeline, a checklist and items pushed to later"><h3>The morning paper</h3><p>I used to start the day hunting through several places to find where to begin and what mattered most. Now one page tells me.</p><span class="team">For a team: A daily team brief</span></article><article class="note"><img src="assets/inbox.png" alt="Sample inbox in Notion with ideas and tasks scored and sorted into tiers"><h3>The inbox</h3><p>I have more ideas to chase than time. Without a place for them, they got lost, some for good. Now every one lands, gets scored for priority and theme, and waits for me. The morning paper picks up the top ones.</p><span class="team">For a team: One intake for requests and ideas</span></article><article class="note"><img src="assets/groceries.png" alt="Sample weekly dinner plan and a grocery list where every item says what it is for"><h3>Grocery autopilot</h3><p>I don't think about weeknight dinners anymore. The menu and the list build themselves.</p><span class="team">For a team: Inventory and reorders</span></article><article class="note"><img src="assets/newswatch.png" alt="Sample daily news digest in Slack with a short why-it-matters line under each item"><h3>Newswatch</h3><p>I stay current and keep learning without reading twenty sites. The news I care about lands in Slack every morning as a five-minute read, and podcasts I'd never sit through get turned into text I can read.</p><span class="team">For a team: A daily industry brief, plus team learning as quick reads</span></article></div>
+<p class="sample">Screens show sample data, not a real person's life.</p></div>
+<section><div class="w">
 <h2>How it works</h2>
 <p class="lede">You don't need to know anything about AI to start.</p>
-<div class="steps">
-<div class="step"><h3>A 30-minute call</h3>We talk about what keeps slipping, and what you wish just happened.</div>
-<div class="step"><h3>About two weeks</h3>I set up your system around how you already work.</div>
-<div class="step"><h3>It runs on its own</h3>On whatever schedule it needs: daily, weekly, or monthly. Nobody has to do a thing.</div>
-</div>
+<ol class="steps">
+<li><h3>A 30-minute call</h3>We talk about what keeps slipping, and what you wish just happened.</li>
+<li><h3>About two weeks</h3>I set up your system around how you already work.</li>
+<li><h3>It runs on its own</h3>On whatever schedule it needs: daily, weekly, or monthly. Nobody has to do a thing.</li>
+</ol>
 <p class="tools">Built on tools you may already use: Claude, Notion, Slack.</p>
 </div></section>
-
-<section><div class="wrap">
+<section><div class="w">
 <h2>Who it's for</h2>
-<div class="lanes" style="margin-top:22px">
+<div class="lanes">
 <div class="lane you"><h3>For you</h3>You run a job, a house, and a head full of ideas, and something always slips.</div>
 <div class="lane crew"><h3>For your small team</h3>Your team knows it should be using AI, and nobody has time to set it up.</div>
 </div>
 </div></section>
-
-<section class="cta" id="raise-your-hand"><div class="wrap">
+</main>
+<div class="night">
+<section class="cta" id="raise-your-hand"><div class="w">
 <h2>Raise your hand</h2>
-<p class="lede">I'm setting this up for 3 people and 3 small teams in January. Want in?</p>
+<p>I'm setting this up for 3 people and 3 small teams in January. Want in?</p>
 <a class="btn" href="https://puzzled-buzzard-b2b.notion.site/42ef7eaeeda281ec9670f1585c713044" target="_blank" rel="noopener">Tell me what you'd want it to catch</a>
 </div></section>
-</main>
-
-<footer>Squirrel Stack · Built by Jessie Parker</footer>
+<footer><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M37 7 C35 9 33.5 11 33 15 M15 30 C14 21 22 15.5 32 15.5 C42 15.5 50 21 49 30 C40 33 24 33 15 30 Z M19 32 C18 44 24 54 32 58 C40 54 46 44 45 32" fill="none" stroke="#B9B4F0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>Squirrel Stack. Built by Jessie Parker.</footer>
+</div>
 </body>
 </html>
